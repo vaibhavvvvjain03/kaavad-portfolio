@@ -1,0 +1,151 @@
+# Rajasthani Kaavad shrine — Phase 0 hero asset
+# Coordinate frame: Z-up (exports to glTF Y-up with front facing +Z)
+# Main box proportions: 4.0 (W) x 1.5 (D) x 3.0 (H)
+# Named parts exported via --scene: body, door_left, door_right, latch
+
+# Dimensions
+W = 4.0
+D = 1.5
+H = 3.0
+WALL = 0.14
+DOOR_T = 0.12
+DOOR_GAP = 0.015
+DOOR_W = W / 2 - DOOR_GAP
+DOOR_H = H - 2 * WALL
+DOOR_Y = -D / 2 + DOOR_T / 2
+EPS = 0.03
+
+# Reusable helper to build a carved Kaavad door leaf centered in X at `cx`
+def make_door(cx, hinge_x, dir) = (
+    box(DOOR_W, DOOR_T, DOOR_H, at=(cx, DOOR_Y, H / 2))
+    | bevel("all", 0.016, segs=2)
+    # Outer recessed carved panel (front faces -Y)
+    | cut(box(DOOR_W - 0.34, 0.032 + EPS, DOOR_H - 0.42, at=(cx, -D / 2 + 0.016 - EPS / 2, H / 2)))
+    # Raised inner frame lip
+    | add(
+        box(DOOR_W - 0.50, 0.032, DOOR_H - 0.58, at=(cx, -D / 2 + 0.026, H / 2))
+        | bevel("all", 0.008, segs=1)
+        | cut(box(DOOR_W - 0.68, 0.04 + EPS, DOOR_H - 0.76, at=(cx, -D / 2 + 0.012 - EPS / 2, H / 2)))
+    )
+    # Central diamond Rajasthani lotus medallion boss
+    | add(
+        box(0.46, 0.042, 0.46)
+        | rot(0, 45, 0)
+        | bevel("all", 0.01, segs=1)
+        | move(cx, -D / 2 + 0.022, H / 2)
+    )
+    # Upper and lower carved horizontal rails
+    | add(box(DOOR_W - 0.44, 0.028, 0.07, at=(cx, -D / 2 + 0.024, H / 2 + 0.68)) | bevel("all", 0.007, segs=1))
+    | add(box(DOOR_W - 0.44, 0.028, 0.07, at=(cx, -D / 2 + 0.024, H / 2 - 0.68)) | bevel("all", 0.007, segs=1))
+    # Inner face shallow storytelling frame recess (faces +Y when closed, visible when open)
+    | cut(box(DOOR_W - 0.36, 0.028 + EPS, DOOR_H - 0.44, at=(cx, -D / 2 + DOOR_T - 0.014 + EPS / 2, H / 2)))
+    # Corner rosette studs on outer face
+    | add(cyl(0.055, 0.035, segs=12, axis=y, at=(cx - (DOOR_W / 2 - 0.14), -D / 2 + 0.008, H / 2 + DOOR_H / 2 - 0.14)))
+    | add(cyl(0.055, 0.035, segs=12, axis=y, at=(cx + (DOOR_W / 2 - 0.14), -D / 2 + 0.008, H / 2 + DOOR_H / 2 - 0.14)))
+    | add(cyl(0.055, 0.035, segs=12, axis=y, at=(cx - (DOOR_W / 2 - 0.14), -D / 2 + 0.008, H / 2 - DOOR_H / 2 + 0.14)))
+    | add(cyl(0.055, 0.035, segs=12, axis=y, at=(cx + (DOOR_W / 2 - 0.14), -D / 2 + 0.008, H / 2 - DOOR_H / 2 + 0.14)))
+    # Three outer hinge barrel knuckles
+    | add(cyl(0.042, 0.22, segs=16, at=(hinge_x, -D / 2, 0.55)))
+    | add(cyl(0.042, 0.22, segs=16, at=(hinge_x, -D / 2, 1.50)))
+    | add(cyl(0.042, 0.22, segs=16, at=(hinge_x, -D / 2, 2.45)))
+)
+
+# 1. Shrine body (hollow box + stepped plinth + carved cornice + stepped Rajasthani crown & kalash finial)
+_shell_d = D - DOOR_T
+_shell_cy = DOOR_T / 2
+_crown_profile = [
+    (-1.75, 3.06),
+    (1.75, 3.06),
+    (1.62, 3.19),
+    (1.25, 3.21),
+    (1.02, 3.34),
+    (0.62, 3.36),
+    (0.38, 3.48),
+    (-0.38, 3.48),
+    (-0.62, 3.36),
+    (-1.02, 3.34),
+    (-1.25, 3.21),
+    (-1.62, 3.19)
+]
+_kalash = revolve([
+    (0.00, 3.46),
+    (0.16, 3.46),
+    (0.19, 3.50),
+    (0.11, 3.55),
+    (0.15, 3.63),
+    (0.12, 3.70),
+    (0.06, 3.75),
+    (0.07, 3.79),
+    (0.02, 3.85),
+    (0.00, 3.87)
+], segs=24)
+
+_side_kalash = revolve([
+    (0.00, 3.18),
+    (0.09, 3.18),
+    (0.11, 3.21),
+    (0.06, 3.25),
+    (0.08, 3.30),
+    (0.03, 3.37),
+    (0.00, 3.40)
+], segs=20)
+
+body = (
+    box(W, _shell_d, H, at=(0, _shell_cy, H / 2))
+    | bevel("all", 0.022, segs=2)
+    # Hollow interior cavity opening to front (-Y)
+    | cut(box(W - 2 * WALL, _shell_d - WALL + EPS, H - 2 * WALL, at=(0, _shell_cy - WALL / 2 - EPS / 2, H / 2)))
+    # Stepped base plinth
+    | add(box(W + 0.16, D + 0.12, 0.11, at=(0, 0.0, 0.055)) | bevel("all", 0.015, segs=2))
+    | add(box(W + 0.28, D + 0.22, 0.065, at=(0, 0.0, 0.0325)) | bevel("all", 0.012, segs=2))
+    # Stepped upper cornice / chhajja molding
+    | add(box(W + 0.14, D + 0.10, 0.09, at=(0, 0.0, H - 0.01)) | bevel("all", 0.014, segs=2))
+    | add(box(W + 0.28, D + 0.24, 0.075, at=(0, 0.0, H + 0.055)) | bevel("all", 0.016, segs=2))
+    # Carved stepped crown pediment
+    | add(extrude2d(_crown_profile, -0.34, 0.34, plane="xz") | move(0, 0.08, 0))
+    # Central kalash spire and flanking finials
+    | add(_kalash | move(0, 0.08, 0))
+    | add(_side_kalash | move(-1.42, 0.08, 0))
+    | add(_side_kalash | move(1.42, 0.08, 0))
+    # Decorative shallow side panel borders
+    | cut(box(0.035 + EPS, _shell_d - 0.36, H - 0.62, at=(-W / 2 + 0.017 - EPS / 2, _shell_cy, H / 2)))
+    | cut(box(0.035 + EPS, _shell_d - 0.36, H - 0.62, at=(W / 2 - 0.017 + EPS / 2, _shell_cy, H / 2)))
+    | mat("lacquer_red", color=(0.71, 0.188, 0.122), metallic=0.04, roughness=0.42)
+    | pivot((0.0, 0.0, 0.0))
+)
+
+# 2. Left & right carved doors (pivots set at exact outer hinge edges)
+door_left = (
+    make_door(-W / 4 - DOOR_GAP / 2, -W / 2, -1)
+    | mat("lacquer_red_door", color=(0.68, 0.165, 0.105), metallic=0.05, roughness=0.40)
+    | pivot((-W / 2, -D / 2, H / 2))
+)
+
+door_right = (
+    make_door(W / 4 + DOOR_GAP / 2, W / 2, 1)
+    | mat("lacquer_red_door", color=(0.68, 0.165, 0.105), metallic=0.05, roughness=0.40)
+    | pivot((W / 2, -D / 2, H / 2))
+)
+
+# 3. Central ornate brass latch assembly (clasp plates + staple + drop ring)
+latch = (
+    # Left & right escutcheon plates straddling the door seam
+    box(0.28, 0.045, 0.44, at=(0, -D / 2 - 0.015, H / 2))
+    | bevel("all", 0.01, segs=2)
+    # Diamond center boss
+    | add(
+        box(0.26, 0.06, 0.26)
+        | rot(0, 45, 0)
+        | bevel("all", 0.01, segs=1)
+        | move(0, -D / 2 - 0.035, H / 2)
+    )
+    # Vertical clasp pin bar
+    | add(cyl(0.036, 0.28, segs=16, at=(0, -D / 2 - 0.085, H / 2)))
+    # Top and bottom cap studs
+    | add(sphere(0.044, segs=16, at=(0, -D / 2 - 0.085, H / 2 + 0.14)))
+    | add(sphere(0.044, segs=16, at=(0, -D / 2 - 0.085, H / 2 - 0.14)))
+    # Hanging brass pull ring
+    | add(torus(0.11, 0.024, segs=24, rings=12, rot=(90, 0, 0), at=(0, -D / 2 - 0.105, H / 2 - 0.14)))
+    | mat("aged_brass", color=(0.86, 0.62, 0.24), metallic=0.88, roughness=0.26)
+    | pivot((0.0, -D / 2, H / 2))
+)

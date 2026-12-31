@@ -1,8 +1,29 @@
 # Memory (agent updates after every task)
-- Current phase: 0
+- Current phase: 0 (build & automated/browser QA complete; ready for Vercel deploy & phone test)
 - Device: phone only until 8 Jan 2027
-- Done: planning files
-- Next: Phase 0, task 1
-- Decisions: Kaavad concept; Antigravity first, Codex as fallback with these same files
-- Open: projects 2 and 3; avatar art
-- Problems: none yet
+- Repo: `https://github.com/vaibhavvvvjain03/kaavad-portfolio` (`klipora` left untouched)
+- Done:
+  - Phase 0 scaffolded (Next.js App Router, strict TypeScript, Tailwind v4, three, @react-three/fiber, @react-three/drei, zustand, gsap, zod)
+  - Local Draco decoders copied to `public/draco/` (1.7 MB)
+  - Zod-validated `content/projects.json` populated from real GitHub READMEs (`DeathClock`, `Legal AI`, `SETU-DISASTER`) with zero invented links/metrics
+  - `src/lib/content.ts`, `src/lib/store.ts`, `src/lib/sound.ts`, `src/lib/textures.ts` (procedural Rajasthani folk-art CanvasTextures)
+  - `src/components/scene/{shaders,Door,PopUp,CameraRig,Kaavad,Experience}.tsx` (4x3x1.5 carved shrine, outer-edge 110° hinges, 4 staggered 80ms courtyard pop-up layers, custom GLSL diya flame & ember dust motes, bounded touch drag, route-remount state reset)
+  - `src/app/{layout,globals.css,page,skip/page,icon.svg}` + `src/components/ui/{SkipTab,SoundToggle,Hint,BackControl,WebGLFallback}.tsx` (`>=44px` touch targets, muted until gesture, `prefers-reduced-motion`, WebGL fallback)
+  - Sculta 3D succeeded on Attempt 1/2: `assets-src/kaavad.sculta`, `public/models/kaavad.glb` (276 KB, 4 watertight nodes)
+  - Verification passed: `npm run typecheck`, `npm run lint`, `npm run build` (6/6 static pages), asset budget ~2.0 MB (<15 MB), browser QA mobile `390x844` + desktop `1280x720`
+- Next: Import `vaibhavvvvjain03/kaavad-portfolio` into Vercel, test on phone over 4G, record phone test result here before starting Phase 1 (World 0 match strike + World 1 Courtyard)
+- Decisions:
+  - Kaavad concept in new repo `kaavad-portfolio`
+  - Phase 0 built and verified first before Phase 1–3
+  - Projects 2 & 3 set to `Legal AI` and `SETU-DISASTER` alongside `DeathClock`
+  - Procedural code-drawn shrine hero active (with `public/models/kaavad.glb` ready for Phase 2/Blender integration)
+  - `Hind` loaded via percent-encoded Google Fonts CSS2 link (`%3B`) for proxy compatibility; `Yatra_One` loaded via `next/font/google`
+- Open:
+  - Phone test on live Vercel URL
+  - Avatar art & life moments for Phase 1 (World 1 Courtyard)
+  - Optional email & resume URL in `content/projects.json` (currently `null` / "Available on request")
+- Problems:
+  - Solved: proxy HTTP 400 on unencoded `;` in Google Fonts `Hind` URL
+  - Solved: ESLint ignores added for `public/draco/**`, `.next/**`, `next-env.d.ts`
+  - Solved: `/favicon.ico` 404 via `src/app/icon.svg`
+  - Solved: stale Zustand `popup` state on `/ -> /skip -> /` return fixed in `Kaavad.tsx`
