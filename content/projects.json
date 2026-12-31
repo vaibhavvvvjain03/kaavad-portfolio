@@ -1,0 +1,58 @@
+{
+  "owner": {
+    "name": "Vaibhav Jain",
+    "title": "CSE, AI & Data Engineering",
+    "focus": "AI & Agentic Engineering",
+    "tagline": "A portfolio that unfolds.",
+    "endingLine": "Your story starts here.",
+    "githubUrl": "https://github.com/vaibhavvvvjain03",
+    "email": null,
+    "resumeUrl": null,
+    "bio": "Computer Science & Engineering student focused on AI, data engineering, and agentic systems. Every door in this painted Kaavad shrine unfolds into a chapter."
+  },
+  "phase": 0,
+  "hints": {
+    "closed": "Tap the latch",
+    "opening": "Unfolding the shrine...",
+    "open": "Stepping inside...",
+    "popup": "Drag to look around"
+  },
+  "skipTabLabel": "Skip the story",
+  "backLabel": "Close doors",
+  "sound": {
+    "mutedLabel": "Sound off",
+    "unmutedLabel": "Sound on"
+  },
+  "projects": [
+    {
+      "id": "deathclock",
+      "title": "DeathClock",
+      "subtitle": "Carbon Intelligence Bureau",
+      "summary": "City-level carbon dossier, 18-question personal carbon audit computing daily burn rate, and personalized behaviour-swap missions. Built for PromptWars Challenge 3 (Hack2Skill).",
+      "stack": ["Next.js", "Gemini API", "Google Antigravity IDE", "Framer Motion", "Canvas API"],
+      "liveUrl": "https://deathclock-nine.vercel.app",
+      "repoUrl": "https://github.com/vaibhavvvvjain03/DEATHCLOCK",
+      "status": "Live"
+    },
+    {
+      "id": "legal-ai",
+      "title": "Legal AI",
+      "subtitle": "Contract Analysis & Risk Profiles",
+      "summary": "AI SaaS platform for enterprise legal teams to analyze contracts, extract risk profiles, and compare clauses with paragraph-level citations.",
+      "stack": ["Next.js", "TypeScript", "TailwindCSS", "Google GenAI SDK", "Gemini Flash"],
+      "liveUrl": "https://legal-ai-eta.vercel.app",
+      "repoUrl": "https://github.com/vaibhavvvvjain03/Legal-AI",
+      "status": "Live"
+    },
+    {
+      "id": "setu-disaster",
+      "title": "SETU-DISASTER",
+      "subtitle": "Crisis Logistics & Dispatch Grid",
+      "summary": "Offline-first disaster logistics and last-mile ration dispatch grid built for zero-connectivity relief environments with local queuing, sync deduplication, and Amazon Bedrock explanations.",
+      "stack": ["AWS", "Next.js", "TypeScript", "Amazon Bedrock", "PWA"],
+      "liveUrl": null,
+      "repoUrl": "https://github.com/vaibhavvvvjain03/SETU-Crisis-Logistics-Grid",
+      "status": "Open Source"
+    }
+  ]
+}
